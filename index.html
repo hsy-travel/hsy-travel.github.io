@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HS TRAVEL - Private tours and comfortable transportation in Luxor, Aswan and Hurghada, Egypt.">
+  <meta name="theme-color" content="#071a3a">
+  <title>HS TRAVEL | Your Journey, Our Priority</title>
+  <style>
+    :root{--navy:#071a3a;--blue:#0b2e68;--gold:#f5c329;--ink:#17233a;--muted:#63718a;--paper:#f5f7fb}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+    .top{background:var(--navy);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .brand{font-weight:900;letter-spacing:2px;font-size:23px}.brand span{color:var(--gold)}
+    .top a{color:#fff;text-decoration:none;font-weight:700}
+    .hero{background:#fff}.hero img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain}
+    .intro{text-align:center;padding:36px 18px 24px;background:#fff}
+    h1{font-size:clamp(27px,5vw,43px);margin:0 0 10px;color:var(--navy)}
+    .intro p{max-width:760px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.65}
+    .wrap{max-width:1050px;margin:0 auto;padding:28px 16px 55px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 28px}
+    .service{background:#fff;border-radius:15px;padding:20px;text-align:center;box-shadow:0 5px 22px #10264a0d;border:1px solid #e7ebf2}
+    .service strong{display:block;color:var(--blue);font-size:18px;margin-bottom:7px}.service span{color:var(--muted);font-size:14px;line-height:1.5}
+    .booking{background:#fff;border-radius:18px;padding:26px;box-shadow:0 8px 30px #10264a12;border:1px solid #e7ebf2}
+    .booking h2{text-align:center;color:var(--navy);margin:0 0 8px;font-size:27px}
+    .sub{text-align:center;color:var(--muted);margin:0 0 22px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{font-weight:700;font-size:14px;color:#263957}
+    input,select{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #d6deea;border-radius:10px;background:#fff;font-size:16px;color:#17233a}
+    .full{grid-column:1/-1}
+    button,.whatsapp{border:0;border-radius:11px;background:#16a34a;color:#fff;padding:15px 20px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;cursor:pointer}
+    button:hover,.whatsapp:hover{filter:brightness(.95)}
+    .note{text-align:center;color:var(--muted);font-size:13px;margin:13px 0 0}
+    footer{background:var(--navy);color:#dce5f4;text-align:center;padding:25px 15px;line-height:1.7}
+    footer strong{color:var(--gold)}
+    @media(max-width:650px){.services{grid-template-columns:1fr}.booking{padding:20px 15px}form{grid-template-columns:1fr}.full{grid-column:auto}.top{justify-content:center;text-align:center}.hero img{max-height:none}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">H<span>S</span> TRAVEL</div>
+    <a href="https://wa.me/201016344041" target="_blank" rel="noopener">WhatsApp: +20 101 634 4041</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="HS Travel promotional banner">
+      <img src="assets/hs-travel-banner.jpg" alt="HS Travel promotional banner featuring HiAce, Xpander and Corolla vehicles and Egyptian destinations">
+    </section>
+
+    <section class="intro">
+      <h1>Your Journey, Our Priority</h1>
+      <p>Private tours, airport transfers and comfortable transportation in Luxor, Aswan and Hurghada, Egypt. Choose your trip details and send your booking request directly to WhatsApp.</p>
+    </section>
+
+    <div class="wrap">
+      <section class="services" aria-label="Our services">
+        <div class="service"><strong>Airport Transfers</strong><span>Pick-up and drop-off for a smooth journey.</span></div>
+        <div class="service"><strong>Luxor &amp; Aswan Tours</strong><span>Comfortable transportation to your destinations.</span></div>
+        <div class="service"><strong>Private Trips</strong><span>HiAce, Xpander and Corolla options.</span></div>
+      </section>
+
+      <section class="booking" id="booking">
+        <h2>Book Your Trip</h2>
+        <p class="sub">Fill in your trip details and send your request on WhatsApp.</p>
+        <form id="bookingForm">
+          <label>Pickup location
+            <select id="from" required>
+              <option value="">Choose pickup location</option>
+              <option>Luxor</option><option>Aswan</option><option>Hurghada</option>
+              <option>Luxor Airport</option><option>Aswan Airport</option><option>Hurghada Airport</option><option>Other</option>
+            </select>
+          </label>
+          <label>Destination
+            <select id="to" required>
+              <option value="">Choose destination</option>
+              <option>Luxor</option><option>Aswan</option><option>Hurghada</option>
+              <option>Luxor Airport</option><option>Aswan Airport</option><option>Hurghada Airport</option><option>Other</option>
+            </select>
+          </label>
+          <label>Trip date
+            <input id="date" type="date" required>
+          </label>
+          <label>Number of passengers
+            <input id="passengers" type="number" min="1" max="30" value="2" required>
+          </label>
+          <label class="full">Preferred vehicle
+            <select id="vehicle" required>
+              <option>Toyota HiAce</option><option>Mitsubishi Xpander</option><option>Toyota Corolla</option>
+            </select>
+          </label>
+          <label class="full">Additional details (optional)
+            <input id="details" type="text" placeholder="Flight number, pickup time or other details">
+          </label>
+          <button class="full" type="submit">Send Booking Request via WhatsApp</button>
+        </form>
+        <p class="note">Your request opens WhatsApp. Your booking is confirmed only after direct communication.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <strong>HS TRAVEL</strong><br>
+    Your Journey, Our Priority<br>
+    Luxor • Aswan • Hurghada, Egypt<br>
+    WhatsApp: +20 101 634 4041
+  </footer>
+
+  <script>
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const v = id => document.getElementById(id).value.trim();
+      const message = [
+        'Hello HS TRAVEL, I would like to request a trip:',
+        'Pickup: ' + v('from'),
+        'Destination: ' + v('to'),
+        'Date: ' + v('date'),
+        'Passengers: ' + v('passengers'),
+        'Vehicle: ' + v('vehicle'),
+        'Details: ' + (v('details') || 'None')
+      ].join('\\n');
+      window.open('https://wa.me/201016344041?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
