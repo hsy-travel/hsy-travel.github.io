@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HS TRAVEL - Private tours and comfortable transportation in Luxor, Aswan and Hurghada, Egypt.">
+  <meta name="description" content="HSY TRAVEL - Private tours and comfortable transportation in Luxor, Aswan and Hurghada, Egypt.">
   <meta name="theme-color" content="#071a3a">
   <title>HSY TRAVEL | Your Journey, Our Priority</title>
   <style>
@@ -42,8 +42,8 @@
   </header>
 
   <main>
-    <section class="hero" aria-label="HS Travel promotional 
-<img src="1797461640007.jpg" alt="HSY TRAVEL promotional banner featuring HiAce, Luxor, Aswan and Hurghada" />
+    <section class="hero" aria-label="HSY Travel promotional banner">
+      <img src="1797461640007.jpg" alt="HSY TRAVEL promotional banner featuring HiAce, Luxor, Aswan and Hurghada" />
     </section>
 
     <section class="intro">
@@ -110,15 +110,15 @@
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
       const message = [
-        'Hello HSY TRAVEL I would like to request a trip:' 
+        'Hello HSY TRAVEL, I would like to request a trip:',
         'Pickup: ' + v('from'),
         'Destination: ' + v('to'),
         'Date: ' + v('date'),
         'Passengers: ' + v('passengers'),
         'Vehicle: ' + v('vehicle'),
         'Details: ' + (v('details') || 'None')
-      ].join('\\n');
-        window.location.href = 'https://wa.me/201016344041?text=' + encodeURIComponent(message);
+      ].join('\n');
+      window.location.href = 'https://wa.me/201016344041?text=' + encodeURIComponent(message);
     });
   </script>
 </body>
