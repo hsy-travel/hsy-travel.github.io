@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,10 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
     .top{background:var(--navy);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
     .brand{font-weight:900;letter-spacing:2px;font-size:23px}.brand span{color:var(--gold)}
+    .top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     .top a{color:#fff;text-decoration:none;font-weight:700}
+    .lang-btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:7px 14px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer}
+    .lang-btn:hover{background:var(--gold);color:var(--navy)}
     .hero{background:#fff}.hero img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain}
     .intro{text-align:center;padding:36px 18px 24px;background:#fff}
     h1{font-size:clamp(27px,5vw,43px);margin:0 0 10px;color:var(--navy)}
@@ -27,8 +30,8 @@
     label{font-weight:700;font-size:14px;color:#263957}
     input,select{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #d6deea;border-radius:10px;background:#fff;font-size:16px;color:#17233a}
     .full{grid-column:1/-1}
-    button,.whatsapp{border:0;border-radius:11px;background:#16a34a;color:#fff;padding:15px 20px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;cursor:pointer}
-    button:hover,.whatsapp:hover{filter:brightness(.95)}
+    button[type="submit"]{border:0;border-radius:11px;background:#16a34a;color:#fff;padding:15px 20px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;cursor:pointer}
+    button[type="submit"]:hover{filter:brightness(.95)}
     .note{text-align:center;color:var(--muted);font-size:13px;margin:13px 0 0}
     footer{background:var(--navy);color:#dce5f4;text-align:center;padding:25px 15px;line-height:1.7}
     footer strong{color:var(--gold)}
@@ -38,86 +41,260 @@
 <body>
   <header class="top">
     <div class="brand">HSY TRAVEL</div>
-    <a href="https://wa.me/201016344041" target="_blank" rel="noopener">WhatsApp: +20 101 634 4041</a>
+    <div class="top-actions">
+      <a id="topWaLink" href="https://wa.me/201016344041" target="_blank" rel="noopener">WhatsApp: +20 101 634 4041</a>
+      <button type="button" class="lang-btn" id="langToggle">العربية</button>
+    </div>
   </header>
 
   <main>
     <section class="hero" aria-label="HSY Travel promotional banner">
-      <img src="1797461640007.jpg" alt="HSY TRAVEL promotional banner featuring HiAce, Luxor, Aswan and Hurghada" />
+      <img id="heroImg" src="1797461640007.jpg" alt="HSY TRAVEL promotional banner featuring HiAce, Luxor, Aswan and Hurghada" />
     </section>
 
     <section class="intro">
-      <h1>Your Journey, Our Priority</h1>
-      <p>Private tours, airport transfers and comfortable transportation in Luxor, Aswan and Hurghada, Egypt. Choose your trip details and send your booking request directly to WhatsApp.</p>
+      <h1 id="heroTitle">Your Journey, Our Priority</h1>
+      <p id="heroDesc">Private tours, airport transfers and comfortable transportation in Luxor, Aswan and Hurghada, Egypt. Choose your trip details and send your booking request directly to WhatsApp.</p>
     </section>
 
     <div class="wrap">
       <section class="services" aria-label="Our services">
-        <div class="service"><strong>Airport Transfers</strong><span>Pick-up and drop-off for a smooth journey.</span></div>
-        <div class="service"><strong>Luxor &amp; Aswan Tours</strong><span>Comfortable transportation to your destinations.</span></div>
-        <div class="service"><strong>Private Trips</strong><span>HiAce, Xpander and Corolla options.</span></div>
+        <div class="service"><strong id="srv1Title">Airport Transfers</strong><span id="srv1Desc">Pick-up and drop-off for a smooth journey.</span></div>
+        <div class="service"><strong id="srv2Title">Luxor &amp; Aswan Tours</strong><span id="srv2Desc">Comfortable transportation to your destinations.</span></div>
+        <div class="service"><strong id="srv3Title">Private Trips</strong><span id="srv3Desc">HiAce, Xpander and Corolla options.</span></div>
       </section>
 
       <section class="booking" id="booking">
-        <h2>Book Your Trip</h2>
-        <p class="sub">Fill in your trip details and send your request on WhatsApp.</p>
+        <h2 id="bookTitle">Book Your Trip</h2>
+        <p class="sub" id="bookSub">Fill in your trip details and send your request on WhatsApp.</p>
         <form id="bookingForm">
-          <label>Pickup location
+          <label><span id="lblFrom">Pickup location</span>
             <select id="from" required>
-              <option value="">Choose pickup location</option>
-              <option>Luxor</option><option>Aswan</option><option>Hurghada</option>
-              <option>Luxor Airport</option><option>Aswan Airport</option><option>Hurghada Airport</option><option>Other</option>
+              <option value="" data-i18n="choosePickup">Choose pickup location</option>
+              <option value="Luxor" data-i18n="luxor">Luxor</option>
+              <option value="Aswan" data-i18n="aswan">Aswan</option>
+              <option value="Hurghada" data-i18n="hurghada">Hurghada</option>
+              <option value="Luxor Airport" data-i18n="luxorAirport">Luxor Airport</option>
+              <option value="Aswan Airport" data-i18n="aswanAirport">Aswan Airport</option>
+              <option value="Hurghada Airport" data-i18n="hurghadaAirport">Hurghada Airport</option>
+              <option value="Other" data-i18n="other">Other</option>
             </select>
           </label>
-          <label>Destination
+          <label><span id="lblTo">Destination</span>
             <select id="to" required>
-              <option value="">Choose destination</option>
-              <option>Luxor</option><option>Aswan</option><option>Hurghada</option>
-              <option>Luxor Airport</option><option>Aswan Airport</option><option>Hurghada Airport</option><option>Other</option>
+              <option value="" data-i18n="chooseDest">Choose destination</option>
+              <option value="Luxor" data-i18n="luxor">Luxor</option>
+              <option value="Aswan" data-i18n="aswan">Aswan</option>
+              <option value="Hurghada" data-i18n="hurghada">Hurghada</option>
+              <option value="Luxor Airport" data-i18n="luxorAirport">Luxor Airport</option>
+              <option value="Aswan Airport" data-i18n="aswanAirport">Aswan Airport</option>
+              <option value="Hurghada Airport" data-i18n="hurghadaAirport">Hurghada Airport</option>
+              <option value="Other" data-i18n="other">Other</option>
             </select>
           </label>
-          <label>Trip date
+          <label><span id="lblDate">Trip date</span>
             <input id="date" type="date" required>
           </label>
-          <label>Number of passengers
+          <label><span id="lblPassengers">Number of passengers</span>
             <input id="passengers" type="number" min="1" max="30" value="2" required>
           </label>
-          <label class="full">Preferred vehicle
+          <label class="full"><span id="lblVehicle">Preferred vehicle</span>
             <select id="vehicle" required>
-              <option>Toyota HiAce</option><option>Mitsubishi Xpander</option><option>Toyota Corolla</option>
+              <option value="Toyota HiAce" data-i18n="hiace">Toyota HiAce</option>
+              <option value="Mitsubishi Xpander" data-i18n="xpander">Mitsubishi Xpander</option>
+              <option value="Toyota Corolla" data-i18n="corolla">Toyota Corolla</option>
             </select>
           </label>
-          <label class="full">Additional details (optional)
+          <label class="full"><span id="lblDetails">Additional details (optional)</span>
             <input id="details" type="text" placeholder="Flight number, pickup time or other details">
           </label>
-          <button class="full" type="submit">Send Booking Request via WhatsApp</button>
+          <button id="submitBtn" class="full" type="submit">Send Booking Request via WhatsApp</button>
         </form>
-        <p class="note">Your request opens WhatsApp. Your booking is confirmed only after direct communication.</p>
+        <p class="note" id="noteText">Your request opens WhatsApp. Your booking is confirmed only after direct communication.</p>
       </section>
     </div>
   </main>
 
   <footer>
     <strong>HSY TRAVEL</strong><br>
-    Your Journey, Our Priority<br>
-    Luxor • Aswan • Hurghada, Egypt<br>
-    WhatsApp: +20 101 634 4041
+    <span id="footSlogan">Your Journey, Our Priority</span><br>
+    <span id="footCities">Luxor • Aswan • Hurghada, Egypt</span><br>
+    <span id="footWa">WhatsApp: +20 101 634 4041</span>
   </footer>
 
   <script>
+    const translations = {
+      en: {
+        lang: 'en',
+        dir: 'ltr',
+        toggleLabel: 'العربية',
+        topWa: 'WhatsApp: +20 101 634 4041',
+        heroAlt: 'HSY TRAVEL promotional banner featuring HiAce, Luxor, Aswan and Hurghada',
+        heroTitle: 'Your Journey, Our Priority',
+        heroDesc: 'Private tours, airport transfers and comfortable transportation in Luxor, Aswan and Hurghada, Egypt. Choose your trip details and send your booking request directly to WhatsApp.',
+        srv1Title: 'Airport Transfers',
+        srv1Desc: 'Pick-up and drop-off for a smooth journey.',
+        srv2Title: 'Luxor & Aswan Tours',
+        srv2Desc: 'Comfortable transportation to your destinations.',
+        srv3Title: 'Private Trips',
+        srv3Desc: 'HiAce, Xpander and Corolla options.',
+        bookTitle: 'Book Your Trip',
+        bookSub: 'Fill in your trip details and send your request on WhatsApp.',
+        lblFrom: 'Pickup location',
+        lblTo: 'Destination',
+        lblDate: 'Trip date',
+        lblPassengers: 'Number of passengers',
+        lblVehicle: 'Preferred vehicle',
+        lblDetails: 'Additional details (optional)',
+        detailsPlaceholder: 'Flight number, pickup time or other details',
+        submitBtn: 'Send Booking Request via WhatsApp',
+        noteText: 'Your request opens WhatsApp. Your booking is confirmed only after direct communication.',
+        footSlogan: 'Your Journey, Our Priority',
+        footCities: 'Luxor • Aswan • Hurghada, Egypt',
+        footWa: 'WhatsApp: +20 101 634 4041',
+        options: {
+          choosePickup: 'Choose pickup location',
+          chooseDest: 'Choose destination',
+          luxor: 'Luxor',
+          aswan: 'Aswan',
+          hurghada: 'Hurghada',
+          luxorAirport: 'Luxor Airport',
+          aswanAirport: 'Aswan Airport',
+          hurghadaAirport: 'Hurghada Airport',
+          other: 'Other',
+          hiace: 'Toyota HiAce',
+          xpander: 'Mitsubishi Xpander',
+          corolla: 'Toyota Corolla'
+        },
+        waHeader: 'Hello HSY TRAVEL, I would like to request a trip:',
+        waFrom: 'Pickup: ',
+        waTo: 'Destination: ',
+        waDate: 'Date: ',
+        waPassengers: 'Passengers: ',
+        waVehicle: 'Vehicle: ',
+        waDetails: 'Details: ',
+        waNone: 'None'
+      },
+      ar: {
+        lang: 'ar',
+        dir: 'rtl',
+        toggleLabel: 'English',
+        topWa: 'واتساب: +20 101 634 4041',
+        heroAlt: 'بانر إعلاني لـ HSY TRAVEL يضم هاي إس والأقصر وأسوان والغردقة',
+        heroTitle: 'رحلتك أولويتنا',
+        heroDesc: 'رحلات خاصة وتوصيلات مطار وتنقلات مريحة في الأقصر وأسوان والغردقة بمصر. اختر تفاصيل رحلتك وأرسل طلب الحجز مباشرة عبر واتساب.',
+        srv1Title: 'توصيلات المطار',
+        srv1Desc: 'استقبال وتوصيل لرحلة مريحة ومنظمة.',
+        srv2Title: 'رحلات الأقصر وأسوان',
+        srv2Desc: 'تنقلات مريحة إلى وجهاتك بكل سهولة.',
+        srv3Title: 'رحلات خاصة',
+        srv3Desc: 'خيارات هاي إس وإكسباندر وكورولا.',
+        bookTitle: 'احجز رحلتك',
+        bookSub: 'املأ بيانات رحلتك وأرسل طلبك عبر واتساب.',
+        lblFrom: 'نقطة الانطلاق',
+        lblTo: 'الوجهة',
+        lblDate: 'تاريخ الرحلة',
+        lblPassengers: 'عدد الركاب',
+        lblVehicle: 'السيارة المفضلة',
+        lblDetails: 'تفاصيل إضافية (اختياري)',
+        detailsPlaceholder: 'رقم الرحلة أو موعد التحرك أو أي تفاصيل أخرى',
+        submitBtn: 'إرسال طلب الحجز عبر واتساب',
+        noteText: 'سيتم فتح واتساب لإرسال طلبك، ويتم تأكيد الحجز بعد التواصل المباشر.',
+        footSlogan: 'رحلتك أولويتنا',
+        footCities: 'الأقصر • أسوان • الغردقة، مصر',
+        footWa: 'واتساب: +20 101 634 4041',
+        options: {
+          choosePickup: 'اختر نقطة الانطلاق',
+          chooseDest: 'اختر الوجهة',
+          luxor: 'الأقصر',
+          aswan: 'أسوان',
+          hurghada: 'الغردقة',
+          luxorAirport: 'مطار الأقصر',
+          aswanAirport: 'مطار أسوان',
+          hurghadaAirport: 'مطار الغردقة',
+          other: 'أخرى',
+          hiace: 'تويوتا هاي إس (HiAce)',
+          xpander: 'ميتسوبيشي إكسباندر (Xpander)',
+          corolla: 'تويوتا كورولا (Corolla)'
+        },
+        waHeader: 'مرحباً HSY TRAVEL، أود طلب حجز رحلة:',
+        waFrom: 'نقطة الانطلاق: ',
+        waTo: 'الوجهة: ',
+        waDate: 'التاريخ: ',
+        waPassengers: 'عدد الركاب: ',
+        waVehicle: 'السيارة: ',
+        waDetails: 'التفاصيل: ',
+        waNone: 'لا يوجد'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById('langToggle').textContent = t.toggleLabel;
+      document.getElementById('topWaLink').textContent = t.topWa;
+      document.getElementById('heroImg').alt = t.heroAlt;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroDesc').textContent = t.heroDesc;
+      document.getElementById('srv1Title').textContent = t.srv1Title;
+      document.getElementById('srv1Desc').textContent = t.srv1Desc;
+      document.getElementById('srv2Title').textContent = t.srv2Title;
+      document.getElementById('srv2Desc').textContent = t.srv2Desc;
+      document.getElementById('srv3Title').textContent = t.srv3Title;
+      document.getElementById('srv3Desc').textContent = t.srv3Desc;
+      document.getElementById('bookTitle').textContent = t.bookTitle;
+      document.getElementById('bookSub').textContent = t.bookSub;
+      document.getElementById('lblFrom').textContent = t.lblFrom;
+      document.getElementById('lblTo').textContent = t.lblTo;
+      document.getElementById('lblDate').textContent = t.lblDate;
+      document.getElementById('lblPassengers').textContent = t.lblPassengers;
+      document.getElementById('lblVehicle').textContent = t.lblVehicle;
+      document.getElementById('lblDetails').textContent = t.lblDetails;
+      document.getElementById('details').placeholder = t.detailsPlaceholder;
+      document.getElementById('submitBtn').textContent = t.submitBtn;
+      document.getElementById('noteText').textContent = t.noteText;
+      document.getElementById('footSlogan').textContent = t.footSlogan;
+      document.getElementById('footCities').textContent = t.footCities;
+      document.getElementById('footWa').textContent = t.footWa;
+
+      document.querySelectorAll('option[data-i18n]').forEach(opt => {
+        const key = opt.getAttribute('data-i18n');
+        if (t.options[key]) opt.textContent = t.options[key];
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', function() {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+    });
+
     document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
     document.getElementById('bookingForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const v = id => document.getElementById(id).value.trim();
+      const t = translations[currentLang];
+      const getSelectedLabel = id => {
+        const el = document.getElementById(id);
+        return el.options[el.selectedIndex] ? el.options[el.selectedIndex].text.trim() : el.value.trim();
+      };
+      const detailsVal = document.getElementById('details').value.trim();
+      const passengersVal = document.getElementById('passengers').value.trim();
+      const dateVal = document.getElementById('date').value.trim();
+
       const message = [
-        'Hello HSY TRAVEL, I would like to request a trip:',
-        'Pickup: ' + v('from'),
-        'Destination: ' + v('to'),
-        'Date: ' + v('date'),
-        'Passengers: ' + v('passengers'),
-        'Vehicle: ' + v('vehicle'),
-        'Details: ' + (v('details') || 'None')
+        t.waHeader,
+        t.waFrom + getSelectedLabel('from'),
+        t.waTo + getSelectedLabel('to'),
+        t.waDate + dateVal,
+        t.waPassengers + passengersVal,
+        t.waVehicle + getSelectedLabel('vehicle'),
+        t.waDetails + (detailsVal || t.waNone)
       ].join('\n');
+
       window.location.href = 'https://wa.me/201016344041?text=' + encodeURIComponent(message);
     });
   </script>
