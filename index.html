@@ -118,7 +118,7 @@
         'Vehicle: ' + v('vehicle'),
         'Details: ' + (v('details') || 'None')
       ].join('\\n');
-      window.open('https://wa.me/201016344041?text=' + encodeURIComponent(message), '_blank', 'noopener');
+        window.location.href = 'https://wa.me/201016344041?text=' + encodeURIComponent(message);
     });
   </script>
 </body>
